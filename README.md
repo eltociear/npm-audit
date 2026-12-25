@@ -18,6 +18,17 @@ python npm_audit.py --lockfile package-lock.json
 **The package is never installed and none of its code runs.** The tarball is downloaded into
 memory and read as text. Exit code `2` if anything is HIGH/CRITICAL, so it drops into CI.
 
+## Use it from your coding agent
+
+```
+/plugin install npm-audit --marketplace eltociear/supply-chain-audit     # Claude Code
+npx skills add eltociear/npm-audit                                       # Codex, Cursor and others
+```
+
+Then ask, for example, *"Are these npm packages safe to install?"* The agent runs the scanner, reads the flagged code and explains
+what it found. For all 24 ecosystems at once, install
+[supply-chain-audit](https://github.com/eltociear/supply-chain-audit) instead.
+
 ## Why this exists
 
 Real npm supply-chain attacks rarely look like a CVE. They look like:
